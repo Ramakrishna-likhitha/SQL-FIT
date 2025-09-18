@@ -1,0 +1,16 @@
+declare
+   a int:=10;
+   b int :=12;
+   c int ;
+   begin
+    c:=a+b;
+    dbms_output.put_line(c);
+    end;
+    /
+---------------------------------------------------------------
+begin
+    dbms_output.put_line('hello how are you');
+    end;
+    /
+
+

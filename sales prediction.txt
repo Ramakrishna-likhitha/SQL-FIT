@@ -1,0 +1,74 @@
+# -----------------------------
+# Step 1: Import Libraries
+# -----------------------------
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# -----------------------------
+# Step 2: Load Dataset
+# -----------------------------
+# Sample dataset (replace with your CSV if needed)
+data = {
+    'Advertising_Spend': [200,220,250,270,300,320,340,360,400,420,450,480],
+    'Store_Size': [1000,1100,1200,1250,1300,1400,1500,1600,1700,1800,1850,1900],
+    'Discount': [5,7,6,5,8,6,7,8,5,6,7,8],
+    'Sales': [2200,2400,2500,2700,3000,3200,3300,3500,3800,4000,4200,4500]
+}
+df = pd.DataFrame(data)
+
+print("Sample Data:")
+print(df.head())
+
+# -----------------------------
+# Step 3: Visualize Data
+# -----------------------------
+sns.pairplot(df, x_vars=['Advertising_Spend','Store_Size','Discount'], y_vars='Sales', height=4, aspect=1, kind='scatter')
+plt.show()
+
+# -----------------------------
+# Step 4: Prepare Data
+# -----------------------------
+X = df[['Advertising_Spend', 'Store_Size', 'Discount']]  # Features
+y = df['Sales']                                          # Target
+
+# -----------------------------
+# Step 5: Split Data
+# -----------------------------
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# -----------------------------
+# Step 6: Train Model
+# -----------------------------
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# -----------------------------
+# Step 7: Evaluate Model
+# -----------------------------
+y_pred = model.predict(X_test)
+
+print("\nModel Evaluation:")
+print("R² Score:", r2_score(y_test, y_pred))
+print("Mean Squared Error:", mean_squared_error(y_test, y_pred))
+
+# -----------------------------
+# Step 8: Predict Future Sales
+# -----------------------------
+# Example: Advertising Spend=500, Store Size=2000, Discount=10
+future_sales = model.predict([[500, 2000, 10]])
+print("\nPredicted Sales for [AdSpend=500, StoreSize=2000, Discount=10]:", future_sales[0])
+
+# -----------------------------
+# Step 9: Plot Actual vs Predicted
+# -----------------------------
+plt.figure(figsize=(6,4))
+plt.scatter(y_test, y_pred, color='blue')
+plt.xlabel("Actual Sales")
+plt.ylabel("Predicted Sales")
+plt.title("Actual vs Predicted Sales")
+plt.show()

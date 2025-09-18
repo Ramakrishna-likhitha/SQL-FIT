@@ -1,0 +1,493 @@
+
+SQL*Plus: Release 11.2.0.2.0 Production on Wed Sep 10 12:43:39 2025
+
+Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+SQL> connect
+Enter user-name: system
+Enter password:
+Connected.
+SQL> select * from likhitha;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> create synonyms sy1 for likhitha;
+create synonyms sy1 for likhitha
+       *
+ERROR at line 1:
+ORA-00901: invalid CREATE command
+
+
+SQL> create synonym sy1 for likhitha;
+
+Synonym created.
+
+SQL> select * from sy1;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> delete from sy1;
+
+2 rows deleted.
+
+SQL> select * from likhitha;
+
+no rows selected
+
+SQL> delete from sy1;
+
+0 rows deleted.
+
+SQL> rollback;
+
+Rollback complete.
+
+SQL> delete from sy1;
+
+2 rows deleted.
+
+SQL> rollback;
+
+Rollback complete.
+
+SQL> select * from sy1;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> select synonym_name from user_synonyms;
+
+SYNONYM_NAME
+------------------------------
+CATALOG
+COL
+PRODUCT_USER_PROFILE
+PUBLICSYN
+SY1
+SYSCATALOG
+SYSFILES
+TAB
+TABQUOTAS
+
+9 rows selected.
+
+SQL> .....................................sequence...............................
+SP2-0734: unknown command beginning "............." - rest of line ignored.
+SQL> crete sequence sq1 start with 1 increment by 1;
+SP2-0734: unknown command beginning "crete sequ..." - rest of line ignored.
+SQL> create sequence sq1 start with 1 increment by 1;
+
+Sequence created.
+
+SQL> select * from sq1;
+select * from sq1
+              *
+ERROR at line 1:
+ORA-02201: sequence not allowed here
+
+
+SQL> create table gangaa(id int,name varchar2(10));
+
+Table created.
+
+SQL> insert into gangaa values(sq1.NEXTVAL,'raja');
+
+1 row created.
+
+SQL> insert into gangaa values(sq1.NEXTVAL,'manga');
+
+1 row created.
+
+SQL> insert into gangaa values(sq1.NEXTVAL,'ragu');
+
+1 row created.
+
+SQL> insert into gangaa values(sq1.NEXTVAL,'sangu');
+
+1 row created.
+
+SQL> select * from gangaa;
+
+        ID NAME
+---------- ----------
+         1 raja
+         2 manga
+         3 ragu
+         4 sangu
+
+SQL> select sq1.currval from dual;
+
+   CURRVAL
+----------
+         4
+
+SQL> create index idx ON gangaa(id);
+
+Index created.
+
+SQL> create index idx for gangaa(id);
+create index idx for gangaa(id)
+                 *
+ERROR at line 1:
+ORA-00969: missing ON keyword
+
+
+SQL> select * from gangaa where id=4;
+
+        ID NAME
+---------- ----------
+         4 sangu
+
+SQL> select * from gangaa where id=2;
+
+        ID NAME
+---------- ----------
+         2 manga
+
+SQL> create index idx for gangaa(id);
+create index idx for gangaa(id)
+                 *
+ERROR at line 1:
+ORA-00969: missing ON keyword
+
+
+SQL> create index idx ON gangaa(id);
+create index idx ON gangaa(id)
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object
+
+
+SQL> create index idx1 ON gangaa(id);
+create index idx1 ON gangaa(id)
+                            *
+ERROR at line 1:
+ORA-01408: such column list already indexed
+
+
+SQL> create index idx1 ON gangaa(name);
+
+Index created.
+
+SQL> select * from gangaa where name='manga';
+
+        ID NAME
+---------- ----------
+         2 manga
+
+SQL> .....................................joins......................
+SP2-0734: unknown command beginning "............." - rest of line ignored.
+SQL> select * from gangaa,likhitha;
+
+        ID NAME               ID NAME       PHONUMBER                   SID
+---------- ---------- ---------- ---------- -------------------- ----------
+         1 raja                3 kavya      90497540375                   4
+         2 manga               3 kavya      90497540375                   4
+         3 ragu                3 kavya      90497540375                   4
+         4 sangu               3 kavya      90497540375                   4
+         1 raja                5 kav        90497540375                   6
+         2 manga               5 kav        90497540375                   6
+         3 ragu                5 kav        90497540375                   6
+         4 sangu               5 kav        90497540375                   6
+
+8 rows selected.
+
+SQL> select 8 from likhitha;
+
+         8
+----------
+         8
+         8
+
+SQL> select * from likhitha;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> select * from gangaa;
+
+        ID NAME
+---------- ----------
+         1 raja
+         2 manga
+         3 ragu
+         4 sangu
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l gangaa g;
+select l.id ,l.name ,g.id,g.name from likhitha l gangaa g
+                                                 *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l,gangaa g;
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               1 raja
+         3 kavya               2 manga
+         3 kavya               3 ragu
+         3 kavya               4 sangu
+         5 kav                 1 raja
+         5 kav                 2 manga
+         5 kav                 3 ragu
+         5 kav                 4 sangu
+
+8 rows selected.
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l gangaa g where l likhitha id== g gangaa;
+select l.id ,l.name ,g.id,g.name from likhitha l gangaa g where l likhitha id== g gangaa
+                                                 *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l likhitha id== g gangaa;
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l likhitha id== g gangaa
+                                                                   *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l likhitha id== g gangaa id;
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l likhitha id== g gangaa id
+                                                                   *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l.likhitha id == g.gangaa id;
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l.likhitha id == g.gangaa id
+                                                                            *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l.likhitha id = g.gangaa id;
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where l.likhitha id = g.gangaa id
+                                                                            *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.likhitha id = g.gangaa id);
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.likhitha id = g.gangaa id)
+                                                                             *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l id = g id);
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l id = g id)
+                                                                    *
+ERROR at line 1:
+ORA-00920: invalid relational operator
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.id = g.id);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               3 ragu
+
+SQL> select * from likhitha;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> select * from gangaa;
+
+        ID NAME
+---------- ----------
+         1 raja
+         2 manga
+         3 ragu
+         4 sangu
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.name = g.name);
+
+no rows selected
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.likhitha = g.gangaa);
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.likhitha = g.gangaa)
+                                                                               *
+ERROR at line 1:
+ORA-00904: "G"."GANGAA": invalid identifier
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (likhitha = gangaa);
+select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (likhitha = gangaa)
+                                                                             *
+ERROR at line 1:
+ORA-00904: "GANGAA": invalid identifier
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.id >5);
+
+no rows selected
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l ,gangaa g where (l.id <5);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               1 raja
+         3 kavya               2 manga
+         3 kavya               3 ragu
+         3 kavya               4 sangu
+
+SQL> select * from likhitha;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> select e.id,e.name,f.phonumber,f.sid from e likhitha,f likhitha;
+select e.id,e.name,f.phonumber,f.sid from e likhitha,f likhitha
+                                                     *
+ERROR at line 1:
+ORA-04044: procedure, function, package, or type is not allowed here
+
+
+SQL> select e.id,e.name,f.phonumber,f.sid from likhitha e, likhitha f;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   4
+         3 kavya      90497540375                   6
+         5 kav        90497540375                   6
+
+SQL> select e.id,e.name,f.phonumber,f.sid from likhitha e join likhitha f on(l.likhitha=g.gangaa);
+select e.id,e.name,f.phonumber,f.sid from likhitha e join likhitha f on(l.likhitha=g.gangaa)
+                                                                                   *
+ERROR at line 1:
+ORA-00904: "G"."GANGAA": invalid identifier
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l jon gangaa g where (l.id = g.gangaa);
+select l.id ,l.name ,g.id,g.name from likhitha l jon gangaa g where (l.id = g.gangaa)
+                                                 *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l join gangaa g where (l.id = g.gangaa);
+select l.id ,l.name ,g.id,g.name from likhitha l join gangaa g where (l.id = g.gangaa)
+                                                               *
+ERROR at line 1:
+ORA-00905: missing keyword
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l join gangaa g  on(l.id = g.gangaa);
+select l.id ,l.name ,g.id,g.name from likhitha l join gangaa g  on(l.id = g.gangaa)
+                                                                          *
+ERROR at line 1:
+ORA-00904: "G"."GANGAA": invalid identifier
+
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l join gangaa g  on(l.id = g.id);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               3 ragu
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l join gangaa g  on(l.id = g.id(+));
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               3 ragu
+         5 kav
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l left outer join gangaa g  on(l.id = g.id);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               3 ragu
+         5 kav
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l left outer join gangaa g  on(l.id = g.id(+));
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               3 ragu
+         5 kav
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l RIGHT outer join gangaa g  on(l.id = g.id);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+                               1 raja
+                               2 manga
+         3 kavya               3 ragu
+                               4 sangu
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l full outer join gangaa g  on(l.id = g.id);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+                               1 raja
+                               2 manga
+         3 kavya               3 ragu
+                               4 sangu
+         5 kav
+
+SQL> select * from likhitha
+  2  ;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> select * from gangaa;
+
+        ID NAME
+---------- ----------
+         1 raja
+         2 manga
+         3 ragu
+         4 sangu
+
+SQL> insert into likhitha values(4,'sangu',623517351,8);
+
+1 row created.
+
+SQL> select * from likhitha;
+
+        ID NAME       PHONUMBER                   SID
+---------- ---------- -------------------- ----------
+         4 sangu      623517351                     8
+         3 kavya      90497540375                   4
+         5 kav        90497540375                   6
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l RIGHT outer join gangaa g  on(l.id = g.id);
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+                               1 raja
+                               2 manga
+         3 kavya               3 ragu
+         4 sangu               4 sangu
+
+SQL> select l.id ,l.name ,g.id,g.name from likhitha l left outer join gangaa g  on(l.id = g.id(+));
+
+        ID NAME               ID NAME
+---------- ---------- ---------- ----------
+         3 kavya               3 ragu
+         4 sangu               4 sangu
+         5 kav
+
+SQL>
